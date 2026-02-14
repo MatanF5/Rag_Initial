@@ -1,0 +1,9 @@
+venv
+.env
+.git
+__pycache__
+*.pyc
+.pytest_cache
+frontend/node_modules
+*.md
+!README.md

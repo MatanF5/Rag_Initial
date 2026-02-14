@@ -1,0 +1,42 @@
+[
+  {
+    "question": "What authentication is used?",
+    "expected": "OAuth 2.0 with OpenID Connect",
+    "expect_idk": false
+  },
+  {
+    "question": "What is the vacation policy?",
+    "expected": "I don't know",
+    "expect_idk": true
+  },
+  {
+    "question": "Who is the CEO?",
+    "expected": "I don't know",
+    "expect_idk": true
+  },
+  {
+    "question": "What database is used?",
+    "expected": "I don't know",
+    "expect_idk": true
+  },
+  {
+    "question": "What roles are used for access control?",
+    "expected": "admin",
+    "expect_idk": false
+  },
+  {
+    "question": "Where are headquarters located?",
+    "expected": "Tel Aviv",
+    "expect_idk": false
+  },
+  {
+    "question": "What is used for asynchronous events?",
+    "expected": "Kafka",
+    "expect_idk": false
+  },
+  {
+    "question": "What is used for caching?",
+    "expected": "Redis",
+    "expect_idk": false
+  }
+]
