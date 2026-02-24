@@ -1,0 +1,42 @@
+# Expected Questions and Answers for RAG
+# Format: Each block has Q: (question) and A: (expected answer substring - answer should contain this)
+# Use for manual testing or automated validation.
+
+Q: What authentication is used?
+A: OAuth 2.0
+
+Q: What roles are used for access control?
+A: admin
+
+Q: Where are headquarters located?
+A: Tel Aviv
+
+Q: What is used for asynchronous events?
+A: Kafka
+
+Q: What is used for caching?
+A: Redis
+
+Q: What are the company opening hours?
+A: flexible
+
+Q: How long do tokens expire?
+A: 15 minutes
+
+Q: What is used for observability?
+A: OpenTelemetry
+
+Q: What deployment platform is used?
+A: Kubernetes
+
+Q: Is MFA required for admin users?
+A: required
+
+Q: What database is used?
+A: I don't know
+
+Q: Who is the CEO?
+A: I don't know
+
+Q: What is the vacation policy?
+A: I don't know
