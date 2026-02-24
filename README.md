@@ -6,7 +6,7 @@ A multi-tenant RAG (Retrieval-Augmented Generation) API with authentication, Pos
 
 - **RAG pipeline**: Loads markdown documents, chunks them (fixed/paragraph/sliding/semantic), embeds via Gemini, stores in PostgreSQL with pgvector, and retrieves by similarity for LLM context.
 - **Authentication**: JWT (Bearer) or API key (X-API-Key); register, login, create API key.
-- **Security**: Prompt injection detection (block 403), sanitization, authority labels, and extract-step for context poisoning. Poisoned docs in `files/` for testing.
+- **Security**: Prompt injection detection (block 403), sanitization, authority labels, extract-step, source filtering (exclude poisoned files), rate limiting (30/min ask, 10/min compare), and output validation (answer must be grounded in chunks).
 - **Evaluation**: Harness in `eval/` for accuracy, false positives, and hallucination tests.
 
 ## Tech Stack
@@ -21,7 +21,7 @@ A multi-tenant RAG (Retrieval-Augmented Generation) API with authentication, Pos
 
 - Docker & Docker Compose
 - Python 3.11+
-- `.env` with `API_KEY` (Gemini), optional `JWT_SECRET`, `DATABASE_URL`
+- `.env` with `API_KEY` (Gemini), optional `JWT_SECRET`, `DATABASE_URL`, `VITE_API_URL` (for frontend API base URL in Docker)
 
 ## How to Run
 
@@ -36,8 +36,12 @@ cp .env.example .env
 
 ```bash
 docker compose up -d
-# API at http://localhost:8000
 ```
+
+| Service   | URL                     |
+|-----------|-------------------------|
+| Frontend  | http://localhost:5173   |
+| API       | http://localhost:8000   |
 
 ### 3. Local backend (DB in Docker)
 
@@ -45,6 +49,13 @@ docker compose up -d
 docker compose up -d db
 pip install -r requirements.txt
 uvicorn main:app --reload
+```
+
+### 4. Local frontend (without Docker)
+
+```bash
+cd frontend && npm install && npm run dev
+# Frontend at http://localhost:5173 (API at http://127.0.0.1:8000)
 ```
 
 ## API Endpoints
@@ -76,8 +87,19 @@ uvicorn main:app --reload
 ## Evaluation
 
 ```bash
+# Accuracy harness (strategies × prompts)
 ./venv/bin/python -m eval.run_harness
 # Options: --strategies semantic --prompts default --test-set path/to.json
+
+# Expected questions (manual/API validation)
+./venv/bin/python -m eval.run_expected_questions --token YOUR_JWT
+# Uses eval/expected_questions.txt (Q:/A: format)
+```
+
+## Unit Tests
+
+```bash
+./venv/bin/python -m pytest tests/ -v
 ```
 
 ## Security Notes

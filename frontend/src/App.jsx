@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 const boxStyle = {
   width: "100%",
@@ -121,10 +121,18 @@ function AuthScreen({ onAuth }) {
   );
 }
 
+const confidenceColors = {
+  high: "#059669",
+  medium: "#d97706",
+  low: "#dc2626"
+};
+
 function App() {
   const [token, setToken] = useState(() => localStorage.getItem("rag_token") || "");
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
+  const [citations, setCitations] = useState([]);
+  const [confidence, setConfidence] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -138,6 +146,8 @@ function App() {
     setLoading(true);
     setError("");
     setAnswer("");
+    setCitations([]);
+    setConfidence(null);
     try {
       const res = await fetch(
         `${API_BASE}/ask?question=${encodeURIComponent(question)}`,
@@ -153,6 +163,8 @@ function App() {
         setError(data.error || data.detail || "Request failed");
       } else {
         setAnswer(data.response || "");
+        setCitations(data.citations || []);
+        setConfidence(data.confidence || null);
       }
     } catch (e) {
       setError(`Network error: ${e.message}`);
@@ -235,7 +247,38 @@ function App() {
               whiteSpace: "pre-wrap"
             }}
           >
+            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: confidence ? "0.5rem" : 0 }}>
+              {confidence && (
+                <span
+                  style={{
+                    fontSize: "0.75rem",
+                    fontWeight: 600,
+                    textTransform: "uppercase",
+                    color: confidenceColors[confidence] || "#6b7280",
+                    padding: "0.15rem 0.4rem",
+                    borderRadius: 4,
+                    background: `${confidenceColors[confidence] || "#6b7280"}20`
+                  }}
+                >
+                  {confidence} confidence
+                </span>
+              )}
+            </div>
             {answer}
+            {citations && citations.length > 0 && (
+              <div style={{ marginTop: "1rem", paddingTop: "0.75rem", borderTop: "1px solid #e5e7eb" }}>
+                <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "#4b5563", marginBottom: "0.5rem" }}>
+                  Citations
+                </div>
+                <ul style={{ margin: 0, paddingLeft: "1.25rem", fontSize: "0.9rem", color: "#374151" }}>
+                  {citations.map((cite, i) => (
+                    <li key={i} style={{ marginBottom: "0.35rem" }}>
+                      <em style={{ color: "#6b7280" }}>{cite}</em>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         )}
       </div>

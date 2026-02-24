@@ -7,3 +7,6 @@ __pycache__
 frontend/node_modules
 *.md
 !README.md
+# RAG source docs must be included (override *.md)
+!files/
+!files/*.md

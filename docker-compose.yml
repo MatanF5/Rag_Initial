@@ -1,7 +1,9 @@
-# Run PostgreSQL + FastAPI backend in Docker.
+# Run PostgreSQL + FastAPI backend + React frontend in Docker.
 # Start:  docker compose up -d
 # Stop:   docker compose down
 # Logs:   docker compose logs -f app
+# Frontend: http://localhost:5173
+# API:     http://localhost:8000
 
 services:
   db:
@@ -36,6 +38,17 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    container_name: rag_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - app
 
 volumes:
   pgdata:
